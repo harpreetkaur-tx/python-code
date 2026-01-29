@@ -1,0 +1,34 @@
+Overview
+========
+This script generates virtual load on a SQL Server database by repeatedly calling a specified stored procedure with randomly generated dummy data. It uses multithreading to simulate concurrent requests, making it useful for load testing and performance evaluation of database procedures.
+
+Configuration
+=============
+- SQL_SERVER: The address or name of the SQL Server instance.
+- DATABASE: The target database name.
+- USERNAME: SQL Server username.
+- PASSWORD: SQL Server password.
+- PROC_NAME: The name of the stored procedure to be called.
+- NUM_REQUESTS: Total number of virtual requests to generate.
+- MAX_WORKERS: Number of parallel threads (users).
+
+Usage
+=====
+1. Configure the database connection and load parameters at the top of the script.
+2. Ensure the stored procedure exists in your database and matches the expected parameters (name, email, age).
+3. Run the script:
+       python sp_load_generator.py
+4. Monitor the output for progress, errors, and completion time.
+
+Dependencies
+============
+- pyodbc: For connecting to SQL Server. (pyodbc is a Python library that allows Python code to connect to ODBC (Open Database Connectivity)-compatible databases - such as SQL Server, MySQL, PostgreSQL, etc.)
+- Faker: Faker is a Python library that generates fake data - like: Names, Emails, Phone numbers, addresses, cities much more
+- concurrent.futures: For multithreading.
+- time: For measuring execution duration.
+
+Install dependencies with:
+    pip install pyodbc faker
+
+Run Script:
+    python sp_load_generator.py

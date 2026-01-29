@@ -1,0 +1,4 @@
+Flask
+SQLAlchemy
+pyodbc  # For SQL Server connection
+python-dotenv  # For environment variable management
